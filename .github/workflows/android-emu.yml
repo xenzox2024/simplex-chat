@@ -203,6 +203,14 @@ jobs:
       - name: Build core library
         run: scripts/ci/android/build-core.sh ~/core/android-core-armeabi-v7a.tar.gz armv7a
 
+      - name: Upload core library
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-core-armeabi-v7a
+          path: ~/core/android-core-armeabi-v7a.tar.gz
+          retention-days: 30
+          if-no-files-found: error
+
   app:
     name: Android app in the emulator
     needs: [plan, core, backend]
