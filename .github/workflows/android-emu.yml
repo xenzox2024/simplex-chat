@@ -1,6 +1,10 @@
 name: android-emu
 
 on:
+  push:
+    branches: [mensajero]
+    paths:
+      - .github/workflows/android-emu.yml
   workflow_dispatch:
     inputs:
       claude:
@@ -58,7 +62,7 @@ jobs:
           CLAUDE: ${{ inputs.claude }}
           BACKEND: ${{ inputs.backend }}
           RELEASE: ${{ inputs.release }}
-          ARMV7A: ${{ inputs.armv7a }}
+          ARMV7A: ${{ github.event_name == 'push' || inputs.armv7a }}
         run: |
           echo "claude=$CLAUDE" | tee -a "$GITHUB_OUTPUT"
           echo "backend=$BACKEND" | tee -a "$GITHUB_OUTPUT"
